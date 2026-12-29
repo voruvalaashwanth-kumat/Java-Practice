@@ -1,0 +1,1206 @@
+1. Checked Exception in Java
+A Checked Exception is an exception that is checked by the Java compiler at compile time
+. It means whenever we write a program that may produce a checked exception, the Java 
+compiler checks whether we have handled that exception using a try-catch block or
+ declared that exception using the throws keyword. If we do not handle or declare the 
+ checked exception, the compiler generates a compilation error. Checked exceptions are
+  mainly used when an operation may fail because of some external reasons, such as a
+   file not being available, a database connection problem, or an interruption while 
+   executing a thread.
+
+In simple words, amma, Checked Exception ante Java compiler mundhugane check chese 
+exception. Manam oka program rasinappudu, aa program lo checked exception generate
+ ayye possibility unte, Java compiler manam aa exception ni handle chesama ledha ani 
+ check chesthundhi. Manam try-catch use chesi handle cheyyali, ledha throws use chesi
+  caller method ki pass cheyyali. Ee rendu options lo edhi kuda use cheyyakapothe 
+  program
+   compile avvadhu. Ikada important point enti ante, Checked Exception compile time lo 
+   check chesthundhi ani cheppadam valla exception compile time lone occur avuthundhi
+    ani artham kaadhu. Exception actual ga runtime lo occur avuthundhi. Kaani compiler 
+    mundhugane programmer exception handling responsibility teesukunnada ledha ani 
+    
+    check chesthundhi.
+
+For example, suppose we want to open a file using Java. We use the FileReader class to
+ read the contents of a file. But sometimes the requested file may not exist in the 
+ specified location. In that situation, Java may generate a FileNotFoundException.
+  Because this is a checked exception, the compiler asks us to handle it using try-catch
+   or declare it using throws. Let us understand this with a program.
+import java.io.*;
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        try
+        {
+            FileReader fr = new FileReader("abc.txt");
+            System.out.println("File opened successfully");
+        }
+        catch(IOException e)
+        {
+            System.out.println("File not found");
+        }
+    }
+}
+
+In this program, we are trying to open a file named abc.txt using the FileReader class.
+ The FileReader class is used to read data from a file. If the file is available, the 
+ file can be opened successfully. But if the file is not available, Java generates a 
+ FileNotFoundException. We have written the file-opening statement inside the try block
+  because it may generate an exception. The catch block is used to handle that exception.
+   Here, we used IOException as the catch type because FileNotFoundException is a 
+   subclass of IOException. If the file is not available, the catch block executes and 
+   displays the message.
+
+Output, when the file is not available:
+File not found
+
+Telugu lo cheppalante, manam abc.txt ane file open cheyyadaniki try chesthunnam.
+ Aa file
+ lekapothe exception vasthundhi. Aa exception ni catch block handle chesthundhi.
+  Anduke program abnormal ga stop avvakunda catch block lo unna message print 
+  avuthundhi.
+2. Checked Exception Without try-catch and throws
+Now let us understand what happens when we do not use either try-catch or throws for a 
+checked exception. As we already discussed, the Java compiler checks checked exceptions
+during compilation. If a method contains a statement that may generate a checked 
+exception, that method must handle the exception using try-catch or declare it using
+ throws. If we do not use either of these, the compiler generates an error and the
+  program will not compile successfully.
+
+For example, consider the following program.
+import java.io.*;
+
+class Main
+{
+    static void display()
+    {
+        FileReader fr = new FileReader("abc.txt");
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+
+In this program, we are trying to open a file inside the display() method. 
+But we have not written a try-catch block, and we have not declared the exception 
+using throws. Because FileNotFoundException is a checked exception, the Java compiler
+ checks whether we have handled it or declared it. Here, we have not done either 
+ of them. So the compiler generates a compilation error. The program will not execute 
+ because compilation itself is unsuccessful.
+
+Compiler error:
+unreported exception FileNotFoundException;
+must be caught or declared to be thrown
+
+Amma, ikkada important ga gurthupettuko. Checked Exception ki try-catch ledha throws
+ compulsory. Renditilo edhi okati kuda lekapothe compile-time error vasthundhi. 
+ Program runtime ki velladhu.
+3. Unchecked Exception in Java
+An Unchecked Exception is an exception that is not checked by the Java compiler at 
+compile time. The compiler does not force the programmer to handle an unchecked 
+exception using a try-catch block or declare it using the throws keyword. 
+These exceptions generally occur during program execution because of invalid operations 
+or programming mistakes. For example, dividing a number by zero, accessing an array 
+element using an invalid index, or using a null reference may generate unchecked 
+exceptions.
+
+In simple words, Unchecked Exception ante Java compiler compulsory ga handle cheyyamani
+ adagadhu. Manam try-catch use chesina use cheyyakapoyina compiler program ni compile
+  chesthundhi. Kaani runtime lo invalid operation jariginappudu exception generate 
+  avuthundhi. For example, manam oka number ni zero tho divide cheyyalemu. Java lo 
+  ila divide cheyyadaniki try chesthe ArithmeticException generate avuthundhi.
+   Ee ArithmeticException anedhi unchecked exception.
+
+Unchecked exceptions generally belong to the RuntimeException class and its
+ subclasses. Some common examples are ArithmeticException, NullPointerException,
+  ArrayIndexOutOfBoundsException and NumberFormatException. These exceptions are 
+  usually caused by mistakes in program logic or invalid input. Because the compiler
+   does not force us to handle these exceptions, it is the programmer's responsibility
+    to write proper logic and exception handling wherever necessary.
+
+Let us understand an unchecked exception with a simple Java program.
+class Main
+{
+    public static void main(String[] args)
+    {
+        try
+        {
+            int a = 10;
+            int b = 0;
+
+            int c = a / b;
+
+            System.out.println(c);
+        }
+        catch(ArithmeticException e)
+        {
+            System.out.println("Cannot divide by zero");
+        }
+
+        System.out.println("Program completed");
+    }
+}
+
+In this program, we have declared two integer variables, a and b. The value of a is 
+10 and the value of b is 0. We are trying to divide 10 by 0. But dividing an integer
+ by zero is not allowed in Java. So Java generates an ArithmeticException. We have
+  written the division statement inside the try block. When the exception occurs, the 
+  remaining statements inside the try block are skipped, and control moves to the
+  matching catch block. The catch block handles the exception and displays the message.
+ After executing the catch block, the program continues with the next statement 
+after the try-catch structure.
+
+Output:
+Cannot divide by zero
+Program completed
+
+Telugu lo cheppalante, 10 ni 0 tho divide cheyyadaniki try chesthunnam. Adhi possible 
+kaadhu kabatti ArithmeticException vasthundhi. Try block lo exception vachindhi kabatti
+ migilina statements skip avuthayi. Control catch block ki velthundhi. Catch block
+  exception ni handle chesina tharvatha, catch block bayata unna statement execute
+   avuthundhi.
+4. What Happens If an Unchecked Exception Does Not Have try-catch?
+This is a very important concept in Java exception handling. When an unchecked 
+exception occurs inside a method and that method does not contain a try-catch block, 
+Java does not generate a compilation error. The program compiles successfully because
+ unchecked exceptions are not checked by the compiler. However, when the program 
+ executes, if the exception occurs and there is no matching catch block in that method,
+  the exception automatically propagates to the caller method. If the caller method 
+  also does not handle the exception, it continues moving to the next caller method. 
+  If no method in the call sequence handles the exception, the JVM displays the 
+  exception details and terminates the program abnormally.
+
+Amma, idi chaala important. Unchecked Exception ki try-catch compulsory kaadhu. Manam 
+try-catch rayakapoyina program compile avuthundhi. Kaani runtime lo exception 
+vachinappudu, aa method lo catch block lekapothe exception caller method ki velthundhi.
+ Caller method lo kuda catch block lekapothe next caller method ki velthundhi. 
+ Ila exception ni e method kuda handle cheyyakapothe, JVM exception details print 
+ chesi program ni abnormal ga terminate chesthundhi.
+
+Let us understand this with an example.
+class Main
+{
+    static void display()
+    {
+        int a = 10;
+        int b = 0;
+
+        int c = a / b;
+
+        System.out.println(c);
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+
+        System.out.println("Program completed");
+    }
+}
+
+In this program, the display() method contains a division operation where 10 is divided
+ by 0. This operation generates an ArithmeticException. But we have not written any
+  try-catch block inside the display method. We have also not written any try-catch 
+  block inside the main method. Since ArithmeticException is an unchecked exception,
+   the compiler does not generate a compilation error. Therefore, the program compiles
+    successfully.
+
+When we execute the program, the main method calls the display method. Inside the 
+display
+ method, the division operation generates an ArithmeticException. As there is no 
+ matching 
+ catch block inside the display method, the exception automatically moves to the main 
+ method. 
+ But the main method also does not contain a matching catch block. So the exception
+  remains 
+ unhandled. Finally, the JVM displays the exception details and terminates the program.
+  Because the exception interrupts the normal execution, the statement System.out.
+  println("Program completed") will not execute.
+
+Output will be similar to:
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+    at Main.display(Main.java:...)
+    at Main.main(Main.java:...)
+
+The exact line numbers depend on your program. Notice that Program completed is not 
+printed.
+
+
+Telugu lo cheppalante, ikkada display method lo exception vachindhi. Display method 
+lo catch ledhu 
+kabatti main method ki vellindhi. Main method lo kuda catch ledhu kabatti exception 
+ni evaru handle cheyyaledhu. Anduke JVM exception details chupinchi program ni stop 
+chesthundhi. Kaani ikkada compiler error raadhu. Endukante idi unchecked exception.
+5. Difference Between Checked Exception and Unchecked Exception
+Checked Exception and Unchecked Exception are two main categories of exceptions in Java.
+ The main difference between them is the way the Java compiler checks them. In the case
+  of a checked exception, the compiler checks whether the programmer has handled or 
+  declared the exception. If the programmer does not use try-catch or throws, the
+   compiler generates an error. But in the case of an unchecked exception, the compiler 
+   does not force the programmer to handle it. The programmer can use try-catch if 
+   required, but it is not compulsory.
+
+For example, FileNotFoundException is a checked exception. If we try to open a file and
+ do not handle or declare the exception, the compiler generates an error. On the other
+  hand, ArithmeticException is an unchecked exception. If we divide a number by zero
+   without using try-catch, the compiler does not generate an error. The exception 
+   occurs only when the program executes. If no method handles it, the program 
+   terminates 
+   abnormally.
+
+Telugu lo simple ga cheppalante, Checked Exception lo compiler manalni exception
+ handle cheyyamani compulsory ga aduguthundhi. Unchecked Exception lo compiler ala 
+ compulsory ga adagadu. Checked Exception ni handle cheyyakapothe compile-time
+  error vasthundhi. Unchecked Exception ni handle cheyyakapothe compile avuthundhi, 
+  kaani runtime lo exception vachinappudu handle cheyyakapothe program abnormal ga
+   terminate avuthundhi.
+6. throw Keyword in Java
+The throw keyword in Java is used to explicitly throw an exception from a method or
+ a block of code. Normally, Java automatically generates exceptions when invalid 
+ operations occur. But sometimes, the programmer wants to generate an exception based 
+ on a particular condition. In that situation, we use the throw keyword. The throw
+  keyword is followed by an exception object. When the throw statement executes, the 
+  normal
+   flow of the program stops at that point, and Java searches for a matching catch block
+
+    to handle the exception.
+
+In simple words, amma, Java automatic ga exception generate chese situations untayi
+. Kaani konni situations lo maname oka condition check chesi, aa condition wrong ga 
+unte exception generate cheyyali anukuntam. Appudu throw keyword use chestham. For 
+example, oka person age 18 kanna thakkuva unte voting ki eligible kaadhu. Ee condition 
+ni check chesi, age 18 kanna thakkuva unte maname ArithmeticException generate 
+cheyyachu
+. Daanikosam throw keyword use chestham.
+
+Let us understand with a program.
+class Main
+{
+    static void checkAge(int age)
+    {
+        if(age < 18)
+        {
+            throw new ArithmeticException("Not eligible for voting");
+        }
+
+        System.out.println("Eligible for voting");
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            checkAge(15);
+        }
+        catch(ArithmeticException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+In this program, we created a method called checkAge() which accepts an integer value
+ called age. Inside the method, we check whether the age is less than 18. If the 
+ condition is true, the throw keyword explicitly generates an ArithmeticException with
+
+  the message "Not eligible for voting". After the throw statement executes, the 
+  remaining statements in that method are skipped. The exception moves towards the 
+  caller method, which is main. In the main method, we have written a try-catch block.
+   The catch block catches the ArithmeticException and handles it. The getMessage()
+    method is used to retrieve the message stored inside the exception object.
+
+Output:
+Not eligible for voting
+
+Amma, ikkada throw maname exception ni create chesi throw chesthunnam. 
+age < 18 condition true ayithe exception generate avuthundhi. Aa exception main method 
+lo unna catch block ki velthundhi. Catch block message print chesthundhi.
+7. throws Keyword in Java
+The throws keyword in Java is used in a method declaration to declare that the method 
+may produce one or more exceptions. It informs the caller method that the current method
+ may pass an exception to it. When a method does not want to handle a checked exception
+  inside itself, it can declare that exception using the throws keyword.
+   The responsibility of handling the exception is then passed to the caller method. 
+   The caller method must either handle the exception using try-catch or declare it 
+   further using throws.
+
+In simple words, amma, oka method lo checked exception generate ayye possibility undhi
+ anukundham. Kaani aa method lone try-catch petti handle cheyyakunda, aa exception ni
+  method ni call chesina caller method ki pampinchali anukunte throws keyword use
+   chestham. throws ante ee method exception ni handle chesthundhi ani kaadhu. 
+   Ee method lo exception ravachu, caller method handle cheyyali ani declare chesthundhi.
+
+Let us understand with a program.
+import java.io.*;
+
+class Main
+{
+    static void display() throws IOException
+    {
+        FileReader fr = new FileReader("abc.txt");
+
+        System.out.println("File opened successfully");
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            display();
+        }
+        catch(IOException e)
+        {
+            System.out.println("Exception handled in main method");
+        }
+    }
+}
+
+In this program, we have created a method called display(). Inside this method, we are
+ trying to open a file using FileReader. FileReader may generate a FileNotFoundException
+ , which is a checked exception. Instead of handling the exception inside the display
+  method, we have declared it using throws IOException. This declaration tells the 
+  compiler that the display method may pass an IOException to the method that calls it.
+
+The main method calls the display method. Because the display method has declared 
+IOException using throws, the main method must take responsibility for handling or
+ declaring that checked exception. Here, we have used a try-catch block inside main. If
+  the file is not available, the exception moves from display to main, and the catch 
+  block handles it. Therefore, the exception is handled successfully.
+
+Output, when the file is not available:
+Exception handled in main method
+
+Telugu lo cheppalante, display method lo file open chesthunnam. File open kakapothe 
+exception ravachu. Kaani display method lo try-catch rayaledhu. 
+Daani badhulu throws IOException ani method declaration lo rasam. Ante display method
+ exception ni caller method ki pass cheyyachu ani meaning. Main method display ni call 
+ chesthundhi. Main method lo try-catch undhi kabatti exception ni main method handle
+  chesthundhi.
+8. Difference Between throw and throws
+The throw and throws keywords are both related to exception handling, but they perform 
+different tasks. The throw keyword is used to explicitly throw an exception object from
+ a method or block. The throws keyword is used in a method declaration to declare the 
+ exception types that the method may pass to its caller. The throw keyword is followed
+  by an exception object, whereas the throws keyword is followed by exception class 
+  names. The throw keyword is used inside the method body, but the throws keyword is
+   written in the method declaration before the method body starts.
+
+For example, when we write throw new ArithmeticException("Invalid operation");, 
+we are
+ explicitly creating and throwing an exception object. But when we write static void 
+ display() throws IOException, we are declaring that the display method may pass an 
+ IOException to its caller. So, throw is used to actually throw an exception, whereas
+  throws is used to declare the possibility of an exception being passed to the caller.
+
+
+Telugu lo cheppalante, throw ante maname exception ni throw cheyyadam. throws ante
+ method lo exception ravachu, aa exception ni caller method handle cheyyali ani 
+ declaration lo cheppadam. Rendoo same kaadhu amma.
+9. Exception Propagation in Java
+Exception Propagation is the process of transferring an unhandled exception from one
+ method to its caller method until a matching catch block is found. When an exception
+  occurs inside a method and that method does not contain a suitable catch block, Java
+   automatically passes the exception to the method that called it. If that method also 
+   does not handle the exception, the exception moves to its caller. This process 
+   continues until a matching catch block is found. If no method handles the exception,
+    the JVM displays the exception details and terminates the program abnormally.
+
+In simple words, amma, oka method lo exception vachindhi anukundham. Aa method lo catch
+ block lekapothe exception akkada handle avvadhu. Appudu aa method ni call chesina 
+ caller method ki exception velthundhi. Caller method lo kuda catch lekapothe, aa 
+ caller ni call chesina next method ki velthundhi. Ila exception oka method nunchi 
+ inkoka method ki move avuthu untundhi. Ee process ne Exception Propagation antaru.
+
+Let us understand this with a complete example.
+class Main
+{
+    static void checkAge()
+    {
+        int age = 15;
+
+        if(age < 18)
+        {
+            throw new ArithmeticException("Not eligible");
+        }
+    }
+
+    static void display()
+    {
+        checkAge();
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            display();
+        }
+        catch(ArithmeticException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+In this program, we have created three methods: checkAge(), display() and main().
+ First, the main method calls the display method. The display method calls the 
+ 
+ checkAge method. Inside the checkAge method, we check whether the age is less than
+  18. Because the age is 15, the condition becomes true, and the throw statement 
+  generates an ArithmeticException with the message "Not eligible".
+
+Now, the checkAge method does not contain a catch block. So the exception cannot be
+ handled inside that method. Therefore, the exception moves to its caller method, which
+  is display. But the display method also does not contain a catch block. So the 
+  exception moves again to its caller method, which is main. The main method contains a
+   try-catch block. Therefore, the catch block catches the ArithmeticException and 
+   handles it by printing the exception message.
+
+Execution flow:
+main()
+   |
+   v
+display()
+   |
+   v
+checkAge()
+   |
+   v
+Exception occurs
+   |
+   v
+Moves to display()
+   |
+   v
+Moves to main()
+   |
+   v
+Matching catch block found
+   |
+   v
+Exception handled
+
+Output:
+Not eligible
+
+Telugu lo complete ga ardham chesukovali ante, first main method display ni call 
+chesthundhi. Display method checkAge ni call chesthundhi. CheckAge method lo age 15
+ undhi kabatti exception generate avuthundhi. CheckAge lo catch ledhu kabatti display 
+ ki velthundhi. Display lo kuda catch ledhu kabatti main ki velthundhi. Main lo
+  try-catch undhi kabatti exception akkada handle avuthundhi. Ee method nunchi caller
+   method ki exception move avvadanne Exception Propagation antaru.
+
+Important clarification: Unchecked exceptions automatically propagate at runtime if 
+they are not handled. Checked exceptions also can be passed to caller methods, but Java
+ compiler rules must be followed. A method that does not handle a checked exception must
+  declare it using throws. The caller must also handle or declare it. Otherwise, the 
+  compiler generates an error.
+10. Final Understanding: Checked and Unchecked Exceptions
+Amma, ippudu ee complete concept ni oka example tho gurthupettuko. Suppose oka method 
+lo FileReader use chesthunnam. FileReader ki file dorakakapothe FileNotFoundException 
+vasthundhi. Idi Checked Exception. Kabatti compiler manalni try-catch use cheyyamani
+ ledha throws declare cheyyamani compulsory ga aduguthundhi. Manam rendu cheyyakapothe
+  program compile avvadhu.
+
+Kaani oka method lo 10 / 0 operation chesthunnam anukundham. Appudu ArithmeticException
+
+ vasthundhi. Idi Unchecked Exception. Kabatti compiler try-catch rayamani compulsory
+  ga adagadu. Try-catch lekunda kuda program compile avuthundhi. Kaani runtime lo 
+  division operation execute ayinappudu exception generate avuthundhi. Aa method lo 
+  catch block lekapothe caller method ki propagate avuthundhi. Caller method lo kuda 
+  catch lekapothe exception JVM varaku velthundhi, program abnormal ga terminate 
+  avuthundhi.
+
+Main concept enti ante: Checked Exception lo compiler handling or declaration ni 
+compulsory chesthundhi. Unchecked Exception lo compiler compulsory cheyyadhu. 
+Kaani rendu types of exceptions ni manam try-catch tho handle cheyyachu. 
+
+Throw keyword exception ni explicitly throw cheyyadaniki use chestham. 
+throws keyword method declaration lo exception ni caller ki pass cheyyagaladani 
+declare
+ cheyyadaniki use chestham. Exception Propagation ante unhandled exception caller
+  methods ki move avvadam. ❤️
+  ### throw Keyword
+
+Java lo `throw` keyword anedhi maname manually exception ni generate cheyyadaniki use
+ chestham. Normally, Java automatic ga konni situations lo exceptions generate 
+ chesthundhi. Kaani konni situations lo programmer oka condition ni check chesi, aa 
+ condition wrong ga unte exception generate cheyyali anukuntadu. Appudu `throw` 
+ keyword
+  use chestham. `throw` keyword taruvatha exception object ni mention chestham.
+   Ee keyword execute ayinappudu exception actual ga throw avuthundhi. Exception throw  
+   ayina tharvatha, aa method lo normal execution stop avuthundhi. Java matching catch
+    block kosam search chesthundhi. Aa method lo catch block lekapothe exception caller 
+     method ki move avuthundhi.
+
+Mana program lo:
+
+`throw new IOException("File operation failed");`
+
+Ikkada `new IOException()` anedhi IOException object ni create chesthundhi.  `throw`
+ keyword aa object ni actual ga throw chesthundhi. Ante exception ni generate  chesi 
+
+  throw chesedhi `throw` keyword.
+
+### throws Keyword
+
+Java lo `throws` keyword anedhi method declaration lo use chestham. Oka method lo 
+exception generate ayye possibility unnappudu, manam aa exception ni same method lo
+ try-catch use chesi handle cheyyakunda caller method ki pass cheyyali anukunte `throws
+ ` keyword use chestham. `throws` keyword method declaration lo exception class name ni
+  mention chesthundhi. Daani meaning enti ante, ee method lo exception ravachu, aa 
+  exception ni caller method handle cheyyali ledha further declare cheyyali ani 
+  compiler ki inform chesthundhi.
+
+Mana program lo:
+
+`static void display() throws IOException`
+
+Ikkada `throws IOException` anedhi display method IOException ni caller method ki pass 
+cheyyavachu ani declare chesthundhi. Kaani `throws` exception ni actual ga generate 
+cheyyadhu, handle kuda cheyyadhu. Adhi just method declaration lo exception gurinchi
+ declare chesthundhi.
+
+### Example Using Both throw and throws
+
+```java
+import java.io.*;
+
+class Main
+{
+    static void display() throws IOException
+    {
+        throw new IOException("File operation failed");
+    }
+
+    static void check() throws IOException
+    {
+        display();
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            check();
+        }
+        catch(IOException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+**Output:**
+
+```text
+File operation failed
+```
+
+### Program Explanation
+
+First manam `display()` ane method create chesam. Aa method declaration lo `throws
+ IOException` ani rasam. Endukante display method lo IOException generate ayye
+  possibility undhi. Kaani manam aa exception ni display method lone handle cheyyakunda
+   caller method ki pass cheyyali anukuntunnam.
+
+Display method lopala `throw new IOException("File operation failed");` ani rasam.
+ Ikkada `throw` keyword actual ga IOException object ni throw chesthundhi. Exception 
+ generate ayina tharvatha display method lo normal execution continue avvadhu.
+  Exception caller method ki move avuthundhi.
+
+Next manam `check()` ane method create chesam. Ee method display method ni call 
+chesthundhi. Display method nunchi IOException ravachu kabatti, check method kuda `
+throws IOException` ani declare chesthundhi. Ante check method exception ni handle
+ cheyyakunda main method ki pass chesthundhi.
+
+Finally, main method lo check method ni try block lopala call chesthunnam.
+ Exception
+
+ display method lo generate ayyi, check method dwara main method ki vasthundhi. 
+ Main
+  method lo catch block undhi kabatti IOException handle avuthundhi. `getMessage()`
+   method exception object lo unna message ni print chesthundhi.
+
+### Main Difference
+
+`throw` keyword exception ni actual ga throw cheyyadaniki use chestham. Kaani `throws` 
+keyword method declaration lo exception ni caller method ki pass cheyyavachu ani
+ declare
+ cheyyadaniki use chestham.
+
+`throw` method body lopala use chestham, whereas `throws` method declaration lo 
+use
+ chestham.
+
+`throw` taruvatha exception object vasthundhi, whereas `throws` taruvatha exception
+ class name vasthundhi.
+
+`throw` Checked and Unchecked Exceptions rendu throw cheyyagaladhu. `throws` kuda 
+Checked and Unchecked Exceptions renditini declare cheyyagaladhu. Kaani Checked
+ Exception ki try-catch ledha throws compulsory. Unchecked Exception ki avi compulsory
+  kaadhu.
+
+**Easy ga gurthupettuko amma:** `throw` ante exception ni visaradham. `throws`
+ ante 
+method exception ni caller ki pass cheyyavachu ani mundhugane declare cheyyadam.
+USER-DEFINED EXCEPTIONS IN JAVA
+1. Introduction to Exceptions
+An exception is an unwanted or unexpected event that occurs during the execution of a program
+ and interrupts the normal flow of the program. In Java, exceptions are used to represent errors 
+ or abnormal situations that occur while executing statements. When an exception occurs, the
+  normal execution of the program stops at that particular statement, and the JVM searches for
+   an appropriate exception-handling mechanism to handle that exception. If the exception is 
+   handled properly, the remaining statements can continue executing. Otherwise, the program may
+    terminate abnormally. For example, when we divide an integer by zero, Java generates an 
+    ArithmeticException because division by zero is not allowed in integer arithmetic. 
+    Similarly, accessing an array element using an invalid index generates an 
+    ArrayIndexOutOfBoundsException. Java provides an exception-handling mechanism to 
+    identify and handle these abnormal situations so that the program can execute in a 
+    controlled manner.
+
+Example:
+class Main
+{
+    public static void main(String[] args)
+    {
+        int a = 10;
+        int b = 0;
+
+        int c = a / b;
+
+        System.out.println(c);
+        System.out.println("Program completed");
+    }
+}
+
+Output:
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+
+In this example, the statement a / b generates an ArithmeticException because the value of b is 
+zero. Due to this exception, the normal execution of the program is interrupted, and the remaining statements are not executed. Java provides different predefined exception classes to represent different types of errors. However, sometimes predefined exceptions are not sufficient to represent the specific errors related to an application. In such situations, programmers can create their own exception classes. These exceptions are called User-Defined Exceptions.
+2. What is a User-Defined Exception?
+A User-Defined Exception is an exception created by the programmer to handle 
+application-specific errors that are not directly covered by the predefined exception 
+
+classes available in Java. Java provides several predefined exception classes such as 
+ArithmeticException, NullPointerException, NumberFormatException, and
+ ArrayIndexOutOfBoundsException to handle common programming errors. However, while developing 
+ real-time applications, programmers may need to handle certain conditions according to the
+  requirements of the application. For example, in a banking application, a user may try to 
+  withdraw an amount that is greater than the available account balance. Java does not provide 
+  a specific predefined exception named InsufficientBalanceException for this particular 
+  application requirement. Therefore, the programmer can create a new exception class called
+   InsufficientBalanceException to represent this error. Similarly, in a voting application, 
+   if a person is below 18 years of age, the programmer can create an InvalidAgeException to 
+   indicate that the person is not eligible to vote. In this way, User-Defined Exceptions 
+   allow programmers to represent application-specific errors in a meaningful manner and handle 
+   them according to the requirements of the application.
+
+Example:
+
+Suppose we are developing a voting application. According to the application requirement, 
+a person must be at least 18 years old to vote. If a person is 15 years old, the application should generate an exception indicating that the person is not eligible to vote. For this purpose, the programmer can create an exception class named InvalidAgeException. This is an example of a User-Defined Exception because the programmer creates the exception class according to the application requirement.
+3. Types of User-Defined Exceptions
+In Java, User-Defined Exceptions are mainly classified into two types based on the parent 
+exception class that is extended by the programmer. They are User-Defined Checked Exceptions
+ and User-Defined Unchecked Exceptions. To create a User-Defined Checked Exception, the
+  programmer must extend the predefined Exception class. 
+  To create a User-Defined Unchecked Exception, the programmer must extend the predefined
+   RuntimeException class. The main difference between these two types is whether the compiler
+    checks the exception-handling requirement at compile time. Checked exceptions must be
+     caught using a try-catch block or declared using the throws keyword, whereas unchecked 
+     exceptions do not have this compulsory requirement.
+                 User-Defined Exceptions
+                          |
+                 ---------------------
+                 |                   |
+          Checked Exception   Unchecked Exception
+                 |                   |
+        extends Exception    extends RuntimeException
+
+4. User-Defined Checked Exception
+A User-Defined Checked Exception is an exception created by the programmer by extending the predefined Exception class. It is checked by the Java compiler at compile time, which means the compiler verifies whether the programmer has provided the required exception-handling mechanism. When a checked exception is explicitly thrown using the throw keyword, the programmer must either handle it using a try-catch block in the same method or declare it using the throws keyword in the method declaration so that the exception can be propagated to the calling method. This rule helps programmers handle situations that are expected to require special attention in an application. For example, while developing a voting application, if a person is below 18 years of age, the programmer can create an InvalidAgeException by extending the Exception class. Whenever the invalid age condition occurs, the application can throw this exception and handle it using the appropriate exception-handling mechanism.
+Syntax
+class MyException extends Exception
+{
+    MyException(String msg)
+    {
+        super(msg);
+    }
+}
+
+In this syntax, MyException is the user-defined exception class created by the programmer, and it extends the predefined Exception class. Therefore, MyException becomes a checked exception. The MyException(String msg) statement represents a constructor that receives a String message when an object of the exception class is created. The parameter msg stores the message passed during object creation. The statement super(msg) calls the parent class constructor and passes the received message to the predefined Exception class. The parent exception class stores this message as the detail message associated with the exception object. Later, this message can be retrieved using the getMessage() method. In this way, the programmer can create an exception with a meaningful message that explains why the exception occurred.
+Why do we use super(msg) in User-Defined Exceptions?
+The super keyword in Java is used to access the members and constructors of the parent class. When a class extends another class, the child class can call the parent class constructor using super(). In User-Defined Exceptions, the programmer generally uses super(msg) inside the child exception class constructor to pass the custom error message to the parent exception class constructor. For example, when we create an object using new MyException("Invalid Age"), the value "Invalid Age" is first passed to the MyException(String msg) constructor. Inside this constructor, the parameter msg receives the value "Invalid Age". However, this value does not automatically go to the parent Exception class. To pass this value to the parent class constructor, we write super(msg). This statement calls the parent Exception class constructor that accepts a String message and passes the value stored in msg to it. The parent exception class, which ultimately inherits from the Throwable class, stores this message as the detail message associated with the exception object. Later, the programmer can retrieve the stored message by calling the getMessage() method. Therefore, super(msg) is used to transfer the custom exception message from the child exception class constructor to the parent exception class constructor.
+
+Example:
+class MyException extends Exception
+{
+    MyException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        MyException obj = new MyException("Invalid Age");
+
+        System.out.println(obj.getMessage());
+    }
+}
+
+Output:
+Invalid Age
+
+In this example, first we create an object of the MyException class and pass the String value "Invalid Age" to its constructor. The constructor receives this value through the msg parameter. Next, super(msg) calls the parent Exception class constructor and passes the message to it. The parent class stores the message in the exception object. Finally, the getMessage() method retrieves the stored message and displays it on the screen.
+What happens if we do not use super(msg)?
+When the programmer does not explicitly write super(msg) inside the child exception class constructor, Java automatically inserts a call to the parent class no-argument constructor using super(), provided that the parent class has an accessible no-argument constructor. In that situation, the String value received by the child constructor is not passed to the parent exception class constructor. Therefore, the exception object does not receive that custom detail message through the parent constructor, and calling getMessage() normally returns null.
+
+Example:
+class MyException extends Exception
+{
+    MyException(String msg)
+    {
+    }
+}
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        MyException obj = new MyException("Invalid Age");
+
+        System.out.println(obj.getMessage());
+    }
+}
+
+Output:
+null
+
+Here, "Invalid Age" is passed to the MyException constructor and received by the msg parameter. However, the constructor does not pass this value to the parent class. Java automatically calls the parent no-argument constructor. Therefore, the custom message is not stored as the exception detail message, and getMessage() returns null.
+Complete Example of User-Defined Checked Exception
+class InvalidAgeException extends Exception
+{
+    InvalidAgeException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    static void checkAge(int age) throws InvalidAgeException
+    {
+        if(age < 18)
+        {
+            throw new InvalidAgeException("Not eligible to vote");
+        }
+        else
+        {
+            System.out.println("Eligible to vote");
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            checkAge(15);
+        }
+        catch(InvalidAgeException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+Output:
+Not eligible to vote
+
+In this example, first we create a user-defined exception class named InvalidAgeException by extending the predefined Exception class. Therefore, it becomes a checked exception. Inside the exception class, we define a constructor that receives a String message through the msg parameter. The super(msg) statement passes this message to the parent Exception class constructor so that it can be stored in the exception object. Next, we define a method named checkAge() that receives the age of a person as an argument. In the method declaration, we use throws InvalidAgeException to declare that the method may propagate this checked exception to its calling method. Inside the method, we check whether the given age is less than 18. If the age is less than 18, the statement throw new InvalidAgeException("Not eligible to vote") creates an object of our user-defined exception class and explicitly throws that exception object. When the exception object is created, the message is passed to the constructor, and super(msg) transfers it to the parent exception class constructor. In the main() method, we call checkAge(15) inside a try block. Since the given age is 15, the exception is thrown from the checkAge() method and propagated to the calling method. The corresponding catch block receives the exception object through the reference variable e. Finally, e.getMessage() retrieves the stored exception message and displays it on the screen. Thus, this example demonstrates how to create, throw, propagate, and handle a User-Defined Checked Exception in Java.
+5. User-Defined Unchecked Exception
+A User-Defined Unchecked Exception is an exception created by the programmer by extending the predefined RuntimeException class. Unlike checked exceptions, unchecked exceptions are not checked by the Java compiler at compile time. Therefore, the programmer is not compulsory required to handle these exceptions using a try-catch block or declare them using the throws keyword. However, the programmer can still use try-catch to handle an unchecked exception whenever required. User-Defined Unchecked Exceptions are useful when a programmer wants to represent application-specific errors that are related to invalid operations or incorrect conditions during program execution. For example, in a banking application, if a user tries to withdraw an amount greater than the available balance, the programmer can create an InsufficientBalanceException by extending RuntimeException. Whenever the invalid withdrawal condition occurs, the application can throw this exception to indicate that the requested operation cannot be performed.
+Syntax
+class MyException extends RuntimeException
+{
+    MyException(String msg)
+    {
+        super(msg);
+    }
+}
+
+In this syntax, MyException is the user-defined exception class created by the programmer, and it extends the predefined RuntimeException class. Since RuntimeException belongs to the unchecked exception category, the newly created MyException class also becomes an unchecked exception. The constructor MyException(String msg) receives a custom error message from the programmer. The statement super(msg) calls the parent RuntimeException class constructor and passes the message to it. The parent exception class stores the message as the detail message associated with the exception object. Later, the programmer can retrieve this message by using the getMessage() method. The main advantage of this type of exception is that the compiler does not force the programmer to use try-catch or throws when the exception is thrown.
+Complete Example of User-Defined Unchecked Exception
+class InvalidAgeException extends RuntimeException
+{
+    InvalidAgeException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    static void checkAge(int age)
+    {
+        if(age < 18)
+        {
+            throw new InvalidAgeException("Not eligible to vote");
+        }
+        else
+        {
+            System.out.println("Eligible to vote");
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            checkAge(15);
+        }
+        catch(InvalidAgeException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+Output:
+Not eligible to vote
+
+In this example, first we create a user-defined exception class named InvalidAgeException by extending the predefined RuntimeException class. Therefore, it becomes an unchecked exception. Inside the class, we define a constructor that receives the custom exception message through the msg parameter. The super(msg) statement passes the received message to the parent RuntimeException class constructor. Next, we create the checkAge() method to check whether a person is eligible to vote. If the given age is less than 18, the statement throw new InvalidAgeException("Not eligible to vote") creates and throws an object of the user-defined unchecked exception class. Here, we do not declare throws InvalidAgeException in the method declaration because unchecked exceptions do not require compulsory declaration. However, in the main() method, we use a try-catch block to handle the exception. When the exception is thrown, the corresponding catch block receives the exception object through the reference variable e. Finally, the getMessage() method retrieves the message stored in the exception object and displays it. Thus, this example explains how to create and handle a User-Defined Unchecked Exception in Java.
+6. Difference Between Checked and Unchecked User-Defined Exceptions
+User-Defined Checked Exceptions and User-Defined Unchecked Exceptions are both created by programmers according to the requirements of an application. However, they differ based on the parent exception class and the exception-handling rules followed by the Java compiler. A checked exception is created by extending the Exception class, whereas an unchecked exception is created by extending the RuntimeException class. The Java compiler checks checked exceptions at compile time and requires the programmer to handle them using a try-catch block or declare them using the throws keyword. On the other hand, unchecked exceptions are not checked by the compiler at compile time, so the programmer is not forced to handle or declare them. However, both types of exceptions can be explicitly thrown using the throw keyword, and both can be handled using a try-catch block.
+Checked Exception	Unchecked Exception
+Created by extending the Exception class.	Created by extending the RuntimeException class.
+Checked by the compiler at compile time.	Not checked by the compiler at compile time.
+Must be caught or declared using throws.	Catching or declaring is not compulsory.
+Used for conditions that the application expects to handle explicitly.	Often used for invalid operations or programming-related conditions.
+Example: InvalidAgeException extends Exception.	Example: InvalidAgeException extends RuntimeException.
+7. Difference Between throw and throws
+In Java, throw and throws are two keywords used in exception handling, but they perform different operations. The throw keyword is used to explicitly throw an exception object from a method or block when an abnormal condition occurs. It is followed by an exception object created using the new keyword or an existing exception object. For example, throw new InvalidAgeException("Not eligible to vote") creates an exception object and explicitly throws it. On the other hand, the throws keyword is used in a method declaration to specify that a method may propagate one or more exceptions to its calling method. It is followed by the names of exception classes. For example, static void checkAge(int age) throws InvalidAgeException declares that the method may propagate an InvalidAgeException to its caller. Therefore, throw is responsible for explicitly throwing an exception object, whereas throws declares the possibility of an exception being propagated from a method.
+Example of throw
+throw new InvalidAgeException("Invalid Age");
+
+In this statement, new InvalidAgeException() creates an exception object, and the throw keyword explicitly throws that object.
+Example of throws
+static void checkAge(int age) throws InvalidAgeException
+
+In this method declaration, throws InvalidAgeException declares that the method may propagate an InvalidAgeException to its calling method. It does not itself throw the exception.
+8. Handling an Exception in the Same Method
+In Java, a programmer can handle an exception in the same method where it occurs by using a try-catch block. When an exception is thrown inside the try block, the normal execution of that block stops, and the JVM searches for a matching catch block. If a matching catch block is available, it receives the exception object and executes the statements inside it. This approach is useful when the programmer wants to handle an exception immediately without passing it to another method. For checked exceptions, handling the exception in the same method using try-catch removes the need to declare it using the throws keyword. Unchecked exceptions can also be handled using the same mechanism, even though the compiler does not require it.
+
+Example:
+class MyException extends Exception
+{
+    MyException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    static void display()
+    {
+        try
+        {
+            throw new MyException("Something went wrong");
+        }
+        catch(MyException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+
+Output:
+Something went wrong
+
+In this example, the display() method contains both the try and catch blocks. Inside the try block, we create and throw an object of the MyException class. Since MyException extends the checked Exception class, it must be handled or declared. Here, we handle it immediately using the catch block in the same method. Therefore, we do not need to declare throws MyException in the display() method declaration. The catch block receives the exception object and retrieves its message using getMessage().
+9. Propagating an Exception to the Calling Method
+Exception propagation means passing an exception from the method where it occurs to the method that calls it. In Java, when a method does not handle an exception locally, it can pass the exception to its calling method. For checked exceptions, the programmer must declare the exception using the throws keyword in the method declaration. The calling method must then handle the exception using a try-catch block or further declare it using throws. This mechanism is useful when the method where the exception occurs is not responsible for handling it and the calling method should decide how to handle the error. For unchecked exceptions, the exception can propagate to the caller even without declaring it using throws.
+
+Example:
+class MyException extends Exception
+{
+    MyException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    static void display() throws MyException
+    {
+        throw new MyException("Something went wrong");
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            display();
+        }
+        catch(MyException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+Output:
+Something went wrong
+
+In this example, the display() method creates and throws a checked exception object using the throw keyword. Since the method does not handle the exception locally, it declares throws MyException in its method declaration. This declaration allows the exception to propagate to the calling method. In the main() method, we call display() inside the try block. When the exception is propagated from the display method, the corresponding catch block receives it and handles it. Finally, the exception message is displayed using getMessage().
+10. Difference Between Exception and RuntimeException
+The Exception and RuntimeException classes are predefined classes available in Java's exception hierarchy. Both are subclasses of the Throwable class, but they are used to represent different categories of exceptions. The Exception class is the parent class for checked exceptions as well as the parent class of RuntimeException. When a programmer directly extends the Exception class to create a custom exception, that custom exception becomes checked. However, when a programmer extends the RuntimeException class, the custom exception becomes unchecked. Therefore, the parent class selected while creating a User-Defined Exception determines whether the newly created exception belongs to the checked or unchecked category.
+
+Example:
+class MyCheckedException extends Exception
+{
+}
+
+class MyUncheckedException extends RuntimeException
+{
+}
+
+In this example, MyCheckedException is a checked exception because it directly extends Exception, whereas MyUncheckedException is an unchecked exception because it extends RuntimeException.
+11. Difference Between super(msg) and getMessage()
+In Java exception handling, super(msg) and getMessage() are used for different purposes. The super(msg) statement is used inside the constructor of a child exception class to call the parent exception class constructor and pass the custom error message to it. This allows the parent exception class to store the message as the detail message associated with the exception object. On the other hand, getMessage() is a method inherited from the Throwable class that is used to retrieve the detail message stored in the exception object. For example, when we create an object using new MyException("Invalid Age"), the value "Invalid Age" is first received by the MyException constructor through the msg parameter. Then super(msg) passes that value to the parent exception class constructor. Later, when we call obj.getMessage(), the stored message is returned. Therefore, super(msg) is used to pass the message to the parent constructor, whereas getMessage() is used to retrieve the stored message.
+12. Real-Time Applications of User-Defined Exceptions
+User-Defined Exceptions are useful in real-time applications where programmers need to represent errors according to specific business requirements. In banking applications, a programmer can create an InsufficientBalanceException when a customer tries to withdraw more money than the available account balance. In voting applications, an InvalidAgeException can be created when a person is below the minimum voting age. In online shopping applications, a InvalidQuantityException can be created when a customer tries to order an invalid product quantity. In student management applications, a InvalidMarksException can be created when marks are entered outside the permitted range. In all these situations, User-Defined Exceptions help programmers represent application-specific errors with meaningful messages and handle them in an organized manner.
+13. Conclusion
+User-Defined Exceptions are an important feature of Java exception handling because they allow programmers to create their own exception classes according to the requirements of an application. Java provides two main categories of User-Defined Exceptions: Checked Exceptions and Unchecked Exceptions. Checked exceptions are created by extending the Exception class, whereas unchecked exceptions are created by extending the RuntimeException class. Constructors are used to receive custom exception messages, and super(msg) passes these messages to the parent exception class constructor. The throw keyword is used to explicitly throw an exception object, while the throws keyword declares that a method may propagate an exception to its caller. The try-catch mechanism is used to handle exceptions, and the getMessage() method retrieves the message associated with an exception object. Thus, User-Defined Exceptions help programmers handle application-specific errors in a meaningful, organized, and controlled manner.
+Important Doubts and Answers
+Q1. When we pass a value to the MyException constructor, does it directly go to the Exception class?
+
+No. First, the value is passed to the MyException constructor and received through the msg parameter. After receiving the value, the statement super(msg) passes it to the parent Exception class constructor. Therefore, the value reaches the parent class through super(msg) and not automatically.
+
+Q2. Why do we use super(msg)?
+
+We use super(msg) to call the parent exception class constructor and pass the custom exception message to it. The parent class stores this message in the exception object, and later we can retrieve it using getMessage().
+
+Q3. What happens if we do not write super(msg)?
+
+If we do not write super(msg), Java automatically calls the accessible parent no-argument constructor using super(). The custom message received by the child constructor is not passed to the parent constructor, so getMessage() normally returns null.
+
+Q4. Can we use only throw for checked exceptions?
+
+We can use throw to explicitly throw a checked exception object. However, we must either handle it using try-catch in the same method or declare it using throws in the method declaration. Using only throw without either of these is not sufficient for a checked exception.
+
+Q5. Is throws compulsory for unchecked exceptions?
+
+No. The throws keyword is not compulsory for unchecked exceptions because the compiler does not require the programmer to handle or declare them. However, the programmer can still declare an unchecked exception using throws if desired.
+
+Q6. Can we use try-catch for unchecked exceptions?
+
+Yes. We can use a try-catch block to handle unchecked exceptions. Although the compiler does not force us to handle them, we can handle them explicitly to prevent unexpected termination of the program.
+
+Q7. Can we handle a checked exception in the same method?
+
+Yes. We can handle a checked exception in the same method by using a try-catch block. If the exception is successfully caught in that method, we do not need to declare it using throws.
+
+Q8. Can we propagate a checked exception to the calling method?
+
+Yes. We can propagate a checked exception to the calling method by declaring it using the throws keyword in the method declaration. The calling method must then handle it using try-catch or declare it further.
+
+Q9. What is the difference between new Exception() and new MyException()?
+
+new Exception() creates an object of Java's predefined Exception class, whereas new MyException() creates an object of the programmer-defined MyException class. The second one is a User-Defined Exception only when the programmer has actually created the MyException class.
+
+Q10. Why do we use getMessage()?
+
+We use getMessage() to retrieve the detail message associated with an exception object.
+ It returns the message that was passed to the parent exception class constructor
+  through super(msg).
+  user defined example chked exception
+  class InvalidAgeException extends Exception
+{
+    InvalidAgeException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    static void checkAge(int age) throws InvalidAgeException
+    {
+        if(age < 18)
+        {
+            throw new InvalidAgeException("Not eligible to vote");
+        }
+        else
+        {
+            System.out.println("Eligible to vote");
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        try
+        {
+            checkAge(15);
+        }
+        catch(InvalidAgeException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+Important Note about throw and throws
+In a user-defined checked exception, we cannot use only the throw keyword to pass the
+ exception directly to the caller without declaring it using throws.
+
+Reason: Checked exceptions are checked by the Java compiler. So, the programmer must 
+handle the exception using try-catch or declare it using throws.
+
+Example:
+static void checkAge(int age)
+{
+    if(age < 18)
+    {
+        throw new InvalidAgeException("Not eligible to vote");
+    }
+}
+
+The above code produces a compile-time error because InvalidAgeException is a checked 
+exception and we have neither handled it nor declared it using throws.
+
+Correct ways:
+1. Use try-catch inside the same method to handle the exception.
+2. Use throws in the method declaration to pass the exception-handling responsibility to
+ the caller.
+ Difference between Checked and Unchecked Exceptions
+- Checked Exception: We cannot directly propagate it to the caller using only throw 
+without handling or declaring it using throws.
+- Unchecked Exception: We can use throw directly without declaring throws, because the
+ compiler does not force us to handle 
+unchecked exceptions.
+Checked Exception ni only throw use chesi caller ki endhuku pass cheyalemu ante, Java 
+Compiler checked exceptions ni compulsory ga check chesthundhi.
+Reason: Why does Java require throws for Checked Exceptions?
+Java lo checked exceptions anevvi program execution time lo occur avvachu ani mundhugane
+ predict cheyagalige exceptions.
+
+For example:
+- File not found.
+- Database connection failure.
+- Input/Output errors.
+Ilaanti errors vachinappudu program em cheyali ane decision programmer teesukovali.
+
+Anduke Java compiler oka rule pettindhi:
+
+"If a method throws a checked exception, the programmer must either handle it or 
+declare it."
+Mari throw okkate endhuku saripodhu?
+Ee example chudu amma:
+class InvalidAgeException extends Exception
+{
+    InvalidAgeException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    static void checkAge(int age)
+    {
+        if(age < 18)
+        {
+            throw new InvalidAgeException("Not eligible");
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        checkAge(15);
+    }
+}
+
+Ikkada compiler error vasthundhi.
+
+Why?
+1. throw exception object ni create chesi throw chesthundhi.
+2. Kaani throw use chesinappudu caller ee exception ni handle cheyali ani compiler ki
+ declaration ivvadhu.
+3. checkAge() method lo try-catch kuda ledu.
+4. throws declaration kuda ledu.
+5. So, compiler ki exception handling responsibility ekkada undho teliyadhu.
+Anduke compiler error generate chesthundhi.
+Mari throws endhuku use chestham?
+static void checkAge(int age) throws InvalidAgeException
+{
+    if(age < 18)
+    {
+        throw new InvalidAgeException("Not eligible");
+    }
+}
+
+Ikkada throws declaration valla compiler ki oka information isthunnam:
+
+This method may throw InvalidAgeException. I am not handling it here. The caller must
+ handle it or declare it further.
+Final reason for your notes
+Why cant we pass a checked exception to the caller using only throw?
+
+Because Java compiler strictly checks checked exceptions at compile time. The throw
+ keyword only throws an exception object; it does not declare that the method may pass
+  the exception to its caller. Therefore, the programmer must use throws to declare the 
+  exception or try-catch to handle it. This rule ensures that checked exceptions are not
+   ignored.
+
+Amma, one important correction: throw exception ni caller ki pass cheyaledhu ani kaadhu.
+ throw exception ni throw chesthundhi, adi call stack lo caller varaku propagate avvachu. Kaani checked exception kabatti compiler rule prakaram throws declaration or try-catch compulsory.
+  ❤️
+  2. User-Defined Unchecked Exception
+Superclass: RuntimeException
+Program
+class InvalidAgeException extends RuntimeException
+{
+    InvalidAgeException(String msg)
+    {
+        super(msg);
+    }
+}
+
+class Main
+{
+    static void checkAge(int age)
+    {
+        if(age < 18)
+        {
+            throw new InvalidAgeException("Not eligible to vote");
+        }
+        else
+        {
+            System.out.println("Eligible to vote");
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        checkAge(15);
+    }
+}
+
+Output
+Exception in thread "main" InvalidAgeException: Not eligible to vote

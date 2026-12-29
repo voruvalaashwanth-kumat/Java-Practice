@@ -18,10 +18,10 @@ class CoutAndFrequency
           
         }
         if(count>maxcount)
-        {
+        { 
          maxcount=count;
          mostf=arr[i];
-        }
+        }        
     }
     System.out.println(mostf);
     System.out.println(maxcount);

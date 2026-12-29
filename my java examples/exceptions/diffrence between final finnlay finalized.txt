@@ -1,0 +1,228 @@
+Java Interview Questions – final, finally, finalize()
+1. What is final in Java?
+
+Answer:
+final is a keyword in Java. It is used to restrict changes. A final variable cannot be reassigned, a final method cannot be overridden, and a final class cannot be inherited.
+
+2. Where can we use final?
+
+Answer:
+We can use final with variables, methods, and classes.
+
+final int x = 10;
+final void show()
+{
+}
+final class A
+{
+}
+3. What is a final variable?
+
+Answer:
+A final variable is a variable whose value cannot be reassigned after it has been initialized.
+
+final int x = 10;
+
+x = 20;   // Error
+4. What is a final method?
+
+Answer:
+A final method is a method that cannot be overridden by a child class.
+
+class Parent
+{
+    final void show()
+    {
+        System.out.println("Hello");
+    }
+}
+
+The child class cannot override show().
+
+5. What is a final class?
+
+Answer:
+A final class is a class that cannot be extended or inherited by another class.
+
+final class Parent
+{
+}
+
+We cannot do:
+
+class Child extends Parent
+{
+}
+6. What is finally?
+
+Answer:
+finally is a block used with exception handling. It contains code that should normally execute after the try and catch process, whether an exception occurs or not.
+
+try
+{
+    // risky code
+}
+catch(Exception e)
+{
+    // handling
+}
+finally
+{
+    // final/cleanup code
+}
+7. Is finally mandatory?
+
+Answer:
+No. The finally block is not mandatory. We can use try-catch without finally, or try-finally without a catch in appropriate situations.
+
+8. Does finally execute when an exception occurs?
+
+Answer:
+Normally, yes. If an exception occurs and the suitable catch block handles it, the finally block normally executes afterward.
+
+try
+ ↓
+exception
+ ↓
+catch
+ ↓
+finally
+9. Does finally execute when there is no exception?
+
+Answer:
+Yes. If no exception occurs, the catch block is skipped, and the finally block normally executes.
+
+try
+ ↓
+no exception
+ ↓
+finally
+10. Why do we use finally?
+
+Answer:
+We mainly use finally for final or cleanup operations that should normally happen after the try-catch process, such as closing resources.
+
+11. What is finalize()?
+
+Answer:
+finalize() was a method associated with cleanup before garbage collection. However, it is deprecated in modern Java and should not be used in new programs.
+
+12. Is finalize() the same as finally?
+
+Answer:
+No. They are completely different.
+
+finally → exception-handling block
+finalize() → old, deprecated cleanup-related method
+13. Is final the same as finally?
+
+Answer:
+No.
+
+final is a keyword used to restrict variables, methods, and classes, while finally is a block used in exception handling.
+
+14. What is the difference between final, finally, and finalize()?
+
+Best interview answer:
+
+final is a keyword used to restrict variables, methods, and classes. finally is a block used in exception handling for final or cleanup operations. finalize() was a method associated with garbage-collection cleanup, but it is deprecated and should not be used in new Java code.
+
+15. Can a final method be overridden?
+
+Answer:
+No. A final method cannot be overridden by a child class.
+
+16. Can a final class be inherited?
+
+Answer:
+No. A final class cannot be inherited.
+
+17. Can we change the value of a final variable?
+
+Answer:
+No. Once a final variable is initialized, it cannot be reassigned.
+
+18. Can we use finally without catch?
+
+Answer:
+Yes.
+
+try
+{
+    System.out.println("Hello");
+}
+finally
+{
+    System.out.println("Finally");
+}
+
+A try can be followed by finally even without a catch.
+
+19. Can we have multiple finally blocks for one try?
+
+Answer:
+No. One try statement can have at most one finally block.
+
+20. What happens if return is written inside try?
+
+Answer:
+Normally, the finally block executes before the method actually returns.
+
+try
+{
+    return;
+}
+finally
+{
+    System.out.println("Finally");
+}
+
+The finally block normally gets executed before the return completes.
+
+🔥 Interview lo most important 5
+
+Amma, first ee 5 answers perfect ga cheyyagaligithe interview lo strong:
+
+What is final?
+What is finally?
+What is finalize()?
+Difference between final, finally and finalize()?
+Why do we use finally?
+One-line memory:
+final      → restriction
+finally    → exception handling / cleanup
+finalize() → old GC cleanup method (deprecated)
+
+Important: finalize() ni modern Java lo use cheyyakudadhu; interview lo adigithe deprecated ani compulsory ga mention cheyyi.
+
+finlize ippudu endhuku use cheydam ledhu ma
+
+Avunu amma ❤️ finalize() ippudu enduku use cheyyadam ledho simple ga ardham chesukundam.
+
+finalize() anedi old Java mechanism. Daani idea enti ante, oka object ni garbage collector remove cheyyadaniki mundu, aa object ki sambandhinchina cleanup work cheyyadaniki finalize() method ni JVM call cheyyagaladu.
+
+Kani problem enti ante manaki exact ga eppudu finalize() call avutundo guarantee ledu. Garbage Collector eppudu run avutundo programmer control cheyyaledu. Anduke resource cleanup ni finalize() meeda depend cheyyadam safe kaadu.
+
+Inko problem enti ante finalize() performance ni affect cheyyachu, because objects finalization kosam extra processing avasaram avutundi. Alage cleanup timely ga jaragakapovachu. Example ki file, database connection, network resource lantivi open chesi unte, avi immediate ga close avvali. Garbage Collector eppudu object ni collect chestundo wait chesthe resource unnecessary ga open ga undipovachu.
+
+Anduke modern Java lo finalize() badhulu explicit resource closing or try-with-resources use chestam. try-with-resources lo resource ni automatic ga close cheyyachu, and cleanup predictable ga untundi.
+
+Simple ga gurthu pettuko amma:
+finalize()
+   ↓
+Old cleanup mechanism
+   ↓
+GC meeda depend avutundi
+   ↓
+Exact time guarantee ledu
+   ↓
+Performance/safety problems
+   ↓
+Deprecated
+   ↓
+New code lo use cheyyakudadhu
+Interview lo exact answer:
+
+finalize() is not used in modern Java because its execution time is not guaranteed, it depends on garbage collection, and it can cause performance and resource-management problems. It is deprecated, so modern Java programs should use try-with-resources or explicit resource management instead.
+
+One important correction: finalize() ni "GC compulsory ga call chese method" ani anukovaddu. Adi guarantee kaadu. Adhe main reason among the reasons why we don't depend on it.

@@ -1,9 +1,9 @@
-import java.util.*;
+ import java.util.*;
 class ArrayExeception{
     public static void main(String args[])
     {
         Scanner sc= new Scanner(System.in);
-        int[] arr=new int[5];
+        int arr[]=new int[5];
         System.out.println("enter the arry elements");
         for(int i=0;i<5;i++)
         {

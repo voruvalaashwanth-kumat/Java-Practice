@@ -1,0 +1,667 @@
+# JAVA METHODS
+
+## 1. What is a Method in Java?
+
+A method in Java is a block of code that is written to perform a particular task whenever it is called. In simple words, a method is used to write a set of statements together to perform a specific operation. Instead of writing the same statements again and again in a program, we can write those statements inside a method and call that method whenever we need it. This makes the program easy to understand, easy to maintain and reusable. For example, suppose we want to print a welcome message five times in a program. Instead of writing the same print statement five times, we can write that statement inside a method called `display()` and call that method five times. Whenever we call the method, the statements inside that method will be executed. A method will not execute automatically just because we have written it inside a class. We must call the method to execute its statements, except for special situations such as constructors. In Java, methods are generally written inside a class, and they can perform different tasks such as printing messages, calculating values, finding the sum of numbers, checking conditions and returning results.
+
+**Example Program:**
+
+```java
+class Main
+{
+    static void display()
+    {
+        System.out.println("Welcome to Java");
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+```
+
+**Output:**
+```text
+Welcome to Java
+```
+
+In this program, we created a method called `display()`. Inside that method, we wrote a print statement to display the message "Welcome to Java". In the main method, we called `display()` to execute the statements present inside it. When Java executes the `display()` method call, the control moves to the display method, executes its statements and then returns to the next statement in the main method. Roman Telugu lo cheppalante, method ante oka particular pani cheyadaniki rasina code block. Aa code block ni manam avasaram vachinappudu call chesi execute cheyinchukovachu.
+
+## 2. Types of Methods in Java
+
+Java methods can be understood in different categories based on how they are provided, how they are called and whether they contain an implementation or not. Based on who provides the method, methods are classified into predefined methods and user-defined methods. Based on how they belong to a class or an object, they are classified into static methods and instance methods. Based on whether they contain a method body, they are classified into abstract methods and concrete methods. These classifications explain different features of methods. They are not all separate categories that exclude one another. For example, a user-defined method can also be static or an instance method. A user-defined method can also be concrete.
+
+## 3. Predefined Methods
+
+Predefined methods are the methods that are already provided by Java through its built-in classes and libraries. These methods are developed by Java and made available to programmers, so programmers do not need to write their complete implementation again. We can directly use these methods whenever we need a particular operation by calling them with the correct syntax. For example, Java provides methods to find the length of a string, convert text into uppercase, convert text into lowercase, calculate the square root of a number and find the maximum value between two numbers. These methods save programming time and reduce the amount of code that we need to write. Most predefined methods belong to Java classes such as `String`, `Math` and other library classes. To use a predefined method, we must know which class provides that method and how to call it. Some predefined methods are called using an object, while others can be called using a class name because they are static methods.
+
+**Example Program:**
+
+```java
+class Main
+{
+    public static void main(String[] args)
+    {
+        String name = "Java Programming";
+
+        System.out.println(name.length());
+        System.out.println(name.toUpperCase());
+        System.out.println(name.toLowerCase());
+    }
+}
+```
+
+**Output:**
+```text
+16
+JAVA PROGRAMMING
+java programming
+```
+
+In this program, we used three predefined methods of the String class. The `length()` method returns the total number of characters present in the string. The `toUpperCase()` method converts all lowercase letters into uppercase letters, and the `toLowerCase()` method converts uppercase letters into lowercase letters. We did not write the internal implementation of these methods because Java already provides them. We simply created a String object and called the required methods using the dot operator. Roman Telugu lo cheppalante, predefined methods ante Java mundhe create chesi manaki ichina methods. Manam vatini malli rayalsina avasaram lekunda direct ga use chesukovachu.
+
+## 4. Important String Predefined Methods
+
+The String class in Java provides several predefined methods that are useful for working with text. A String represents a sequence of characters, such as a person's name, college name or a message. Java provides different methods to perform operations on these strings. For example, if we want to know how many characters are present in a string, we can use the `length()` method. If we want to compare two strings, we can use the `equals()` method. If we want to extract a particular part of a string, we can use the `substring()` method. If we want to check whether a string contains a particular word, we can use the `contains()` method. These methods make string handling easier because we do not need to write the complete logic for every operation.
+
+**Example Program:**
+
+```java
+class Main
+{
+    public static void main(String[] args)
+    {
+        String name = "Java Programming";
+
+        System.out.println(name.length());
+
+        System.out.println(name.charAt(0));
+
+        System.out.println(name.toUpperCase());
+
+        System.out.println(name.toLowerCase());
+
+        System.out.println(name.contains("Java"));
+
+        System.out.println(name.startsWith("Java"));
+
+        System.out.println(name.endsWith("ing"));
+
+        System.out.println(name.substring(5));
+
+        System.out.println(name.replace("Java", "Python"));
+    }
+}
+```
+
+**Output:**
+```text
+16
+J
+JAVA PROGRAMMING
+java programming
+true
+true
+true
+Programming
+Python Programming
+```
+
+In this program, `length()` returns the total number of characters, and `charAt(0)` returns the character present at index zero. The `toUpperCase()` and `toLowerCase()` methods change the letter case in the returned string. The `contains()` method checks whether the given text is present in the string and returns true or false. The `startsWith()` method checks whether the string begins with the given text, while `endsWith()` checks whether it ends with the given text. The `substring(5)` method returns the part of the string starting from index five. The `replace()` method replaces the specified old text with new text in the returned string. One important point is that Java strings are immutable, which means these methods do not change the original string object. They return a new string containing the result.
+
+## 5. User-Defined Methods
+
+User-defined methods are the methods that are created by the programmer according to the requirements of the program. Java provides predefined methods, but sometimes those methods may not perform the exact task that we need. In such situations, we can create our own methods and write the required statements inside them. For example, if we want to calculate the sum of two numbers, we can create a method called `add()`. If we want to display student details, we can create a method called `displayStudent()`. The programmer decides the method name, return type, parameters and statements according to the requirement. After creating a user-defined method, we must call it in the appropriate place to execute its code. User-defined methods help us divide a large program into smaller parts, making the program easier to understand, reuse and maintain.
+
+**Example Program:**
+
+```java
+class Main
+{
+    static void display()
+    {
+        System.out.println("This is a user-defined method");
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+```
+
+**Output:**
+```text
+This is a user-defined method
+```
+
+In this program, we created our own method called `display()`. Java did not provide this particular method for our requirement. We wrote it ourselves inside the Main class. Inside the method, we wrote a print statement. In the main method, we called `display()` to execute it. Therefore, `display()` is called a user-defined method because the programmer created it. Roman Telugu lo cheppalante, manaki kavalsina pani Java predefined methods lo lekapothe, maname oka method create chesukuntam. Anduke danini user-defined method antaru.
+
+## 6. Static Methods
+
+A static method is a method that belongs to the class rather than an individual object. We declare a static method by using the `static` keyword before the return type. The main advantage of a static method is that we can call it without creating an object of the class. Since the method belongs to the class, we can call it directly using the method name when we are inside the same class and the calling context allows it. We can also call it using the class name followed by the dot operator and method name. If the static method is present in another class, we generally use that class name to call the method. Java also allows calling a static method using an object or object reference, but this is not recommended because the method belongs to the class, not the object. Static methods are useful for operations that do not depend on the individual object's data.
+
+**Example 1: Calling Directly in the Same Class**
+
+```java
+class Main
+{
+    static void display()
+    {
+        System.out.println("Static method called directly");
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+```
+
+**Output:**
+```text
+Static method called directly
+```
+
+In this program, both `display()` and `main()` methods are present in the same class, and both are static. Therefore, we can call `display()` directly using its method name without creating an object or writing the class name.
+
+**Example 2: Calling Using Class Name**
+
+```java
+class Demo
+{
+    static void display()
+    {
+        System.out.println("Static method called using class name");
+    }
+}
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        Demo.display();
+    }
+}
+```
+
+**Output:**
+```text
+Static method called using class name
+```
+
+In this program, the `display()` method belongs to the Demo class, but the main method belongs to the Main class. Since the method is present in another class, we use `Demo.display()` to call it. Here, Demo is the class name and display is the method name.
+
+**Example 3: Calling Using Direct Object Creation**
+
+```java
+class Main
+{
+    static void display()
+    {
+        System.out.println("Static method called using direct object");
+    }
+
+    public static void main(String[] args)
+    {
+        new Main().display();
+    }
+}
+```
+
+**Output:**
+```text
+Static method called using direct object
+```
+
+In this program, we create an object directly by using `new Main()` and call the static method using the dot operator. We do not declare a separate reference variable. Java allows this syntax, but it is not recommended for static methods.
+
+**Example 4: Calling Using Object Reference**
+
+```java
+class Main
+{
+    static void display()
+    {
+        System.out.println("Static method called using object reference");
+    }
+
+    public static void main(String[] args)
+    {
+        Main obj;
+
+        obj = new Main();
+
+        obj.display();
+    }
+}
+```
+
+**Output:**
+```text
+Static method called using object reference
+```
+
+In this program, we first declare an object reference variable called `obj`. After that, we create an object and assign its reference to `obj`. Finally, we use `obj.display()` to call the static method. This is allowed in Java, but using the class name is the recommended approach for static methods.
+
+## 7. Instance Methods
+
+An instance method is a method that belongs to an object of a class rather than directly belonging to the class. We do not use the `static` keyword when declaring an instance method. To call an instance method from a static main method, we generally need to create an object of the class and use the object reference to call the method. This is because an instance method works with the particular object on which it is called. Each object can have its own instance variables, and an instance method can access those variables directly. Instance methods are useful when the operation depends on the data stored inside a particular object. For example, if we create two Student objects with different names and marks, an instance method can display the details of each individual student. We can call an instance method using an object reference. We can also call one instance method directly from another instance method in the same class because the current object is used automatically.
+
+**Example 1: Calling Using an Object Reference**
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Instance method called");
+    }
+
+    public static void main(String[] args)
+    {
+        Main obj = new Main();
+
+        obj.display();
+    }
+}
+```
+
+**Output:**
+```text
+Instance method called
+```
+
+In this program, `display()` is an instance method because it is declared without the static keyword. The main method is static, so we create an object using `new Main()`. We store its reference in `obj` and call the instance method using `obj.display()`.
+
+**Example 2: Calling Directly From Another Instance Method**
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Display method called");
+    }
+
+    void show()
+    {
+        display();
+        System.out.println("Show method called");
+    }
+
+    public static void main(String[] args)
+    {
+        Main obj = new Main();
+
+        obj.show();
+    }
+}
+```
+
+**Output:**
+```text
+Display method called
+Show method called
+```
+
+In this program, both `display()` and `show()` are instance methods. Inside the `show()` method, we call `display()` directly using its method name. We do not need to create another object because both methods belong to the same current object. However, inside the static main method, we create an object and call `show()` using that object reference.
+
+## 8. Abstract Methods
+
+An abstract method is a method that is declared without a method body. It contains only the method declaration and does not contain the implementation of the task. We declare an abstract method by using the `abstract` keyword. Abstract methods are generally used when the parent class defines what task should be performed, but the child classes provide their own implementation of that task. An abstract method must be declared inside an abstract class or an interface. If a normal class extends an abstract class containing an abstract method, that normal class must provide the implementation of the abstract method. If it does not provide the implementation, the child class must also be declared abstract. We cannot create an object directly for an abstract class. Abstract methods are useful when different child classes need to perform the same type of operation in different ways.
+
+**Example Program:**
+
+```java
+abstract class Animal
+{
+    abstract void sound();
+}
+
+class Dog extends Animal
+{
+    void sound()
+    {
+        System.out.println("Dog barks");
+    }
+}
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        Dog obj = new Dog();
+
+        obj.sound();
+    }
+}
+```
+
+**Output:**
+```text
+Dog barks
+```
+
+In this program, Animal is an abstract class, and `sound()` is an abstract method because it has no method body. The Dog class extends the Animal class and provides the implementation of the `sound()` method. When we create a Dog object and call `sound()`, the implementation inside the Dog class is executed. Roman Telugu lo cheppalante, abstract method ante method declaration untundi kani body undadu. Aa method emi pani cheyyalo parent class cheptundi, kani aa pani ela cheyyalo child class implement chestundi.
+
+## 9. Concrete Methods
+
+A concrete method is a method that contains a complete implementation or method body. It has a method declaration as well as statements inside curly braces. Unlike an abstract method, a concrete method contains the code required to perform its task. Concrete methods can be declared inside normal classes as well as abstract classes. We can call a concrete method according to whether it is static or an instance method. If it is a static concrete method, we can call it using the class name or directly in the appropriate same-class context. If it is an instance concrete method, we generally need an object to call it from a static context. Concrete methods are useful when the programmer already knows how a particular task should be performed and can provide the complete implementation.
+
+**Example Program:**
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("This is a concrete method");
+    }
+
+    public static void main(String[] args)
+    {
+        Main obj = new Main();
+
+        obj.display();
+    }
+}
+```
+
+**Output:**
+```text
+This is a concrete method
+```
+
+In this program, `display()` is a concrete method because it contains a complete method body. The print statement inside the method provides its implementation. We created an object of the Main class and called the method using the object reference. Therefore, this method is both a user-defined method and an instance method, and it is also a concrete method.
+
+## 10. Difference Between Abstract Method and Concrete Method
+
+An abstract method does not contain a method body, whereas a concrete method contains a complete method body. An abstract method only declares what operation should be performed, while a concrete method provides the actual implementation of that operation. Abstract methods are declared using the `abstract` keyword and must be present inside an abstract class or an interface. Concrete methods can be present inside normal classes and abstract classes. A concrete class that extends an abstract class must implement its inherited abstract methods unless the child class is also declared abstract. We can create objects of normal concrete classes, but we cannot directly create objects of abstract classes.
+
+**Example:**
+
+```java
+abstract class Animal
+{
+    abstract void sound();
+
+    void eat()
+    {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal
+{
+    void sound()
+    {
+        System.out.println("Dog barks");
+    }
+}
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        Dog obj = new Dog();
+
+        obj.sound();
+        obj.eat();
+    }
+}
+```
+
+**Output:**
+```text
+Dog barks
+Animal is eating
+```
+
+In this program, `sound()` is an abstract method because it does not contain a body in the Animal class. The Dog class provides its implementation. The `eat()` method is a concrete method because it already contains a complete implementation in the Animal class. The Dog class inherits the concrete `eat()` method and can use it directly. Therefore, the same abstract class can contain both abstract methods and concrete methods.
+## 1. Disadvantages of Static Methods
+
+Static method anedi class ki belong avutundi. Static method ni object create cheyakunda class name dwara call cheyochu. Static method lo local variables declare cheyochu, parameters pass cheyochu, calculations cheyochu. Kaani static methods ki konni limitations unnayi.
+
+**First Disadvantage: Static method cannot directly access instance variables.**
+
+Instance variable anedi class level lo declare chestham, and it belongs to an individual object. Prathi object ki separate instance variable value untundi. Kaani static method anedi particular object ki belong avvadu. Adi class ki belong avutundi. Anduke static method instance variable ni direct ga access cheyyaledu.
+
+Example:
+
+```java
+class Main
+{
+    int marks = 90;
+
+    static void display()
+    {
+        System.out.println(marks);
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+```
+
+Ee program lo `marks` anedi instance variable. `display()` anedi static method. Static method lo `marks` ni direct ga access cheyadaniki try chesam. Kaani Java error istundi.
+
+Reason enti ante, static method ki ye object yokka marks value kavalo teliyadu.
+
+**Solution:** Static method lopala object create chesi, object reference dwara instance variable ni access cheyochu.
+
+```java
+class Main
+{
+    int marks = 90;
+
+    static void display()
+    {
+        Main obj = new Main();
+
+        System.out.println(obj.marks);
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+```
+
+Output:
+
+```text
+90
+```
+
+**Second Disadvantage: Static method cannot directly access instance methods.**
+
+Instance method anedi object ki belong avutundi. Kaani static method class ki belong avutundi. Kabatti static method nunchi instance method ni direct ga call cheyyalem. Instance method ni call cheyadaniki object create chesi, object reference use cheyyali.
+
+Example:
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Instance method");
+    }
+
+    static void show()
+    {
+        display();
+    }
+
+    public static void main(String[] args)
+    {
+        show();
+    }
+}
+```
+
+Ee program lo `display()` anedi instance method. `show()` anedi static method. Static method lo `display()` ni direct ga call chesam. Kaani Java error istundi.
+
+Correct way:
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Instance method");
+    }
+
+    static void show()
+    {
+        Main obj = new Main();
+
+        obj.display();
+    }
+
+    public static void main(String[] args)
+    {
+        show();
+    }
+}
+```
+
+Output:
+
+```text
+Instance method
+```
+
+Ikkada object create chesi instance method ni call chesam. Kabatti program correct ga execute avutundi.
+
+## 2. Disadvantages of Instance Methods
+
+Instance method anedi object ki belong avutundi. Instance method ni static context nunchi, for example `main()` method nunchi, call cheyyalante object create cheyyali. Instance methods object-specific data ni access cheyadaniki useful. Kaani veetiki kuda konni limitations unnayi.
+
+**First Disadvantage: Instance methods require an object to be called from a static context.**
+
+Instance method ni static `main()` method nunchi direct ga call cheyyalem. Endukante instance method oka particular object ki belong avutundi. Kabatti first object create chesi, object reference dwara instance method ni call cheyyali.
+
+Example:
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Instance method");
+    }
+
+    public static void main(String[] args)
+    {
+        display();
+    }
+}
+```
+
+Ee program lo `display()` anedi instance method. Kaani `main()` anedi static method. Static method nunchi instance method ni direct ga call cheyadaniki try chesam. Anduke error vastundi.
+
+Correct way:
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Instance method");
+    }
+
+    public static void main(String[] args)
+    {
+        Main obj = new Main();
+
+        obj.display();
+    }
+}
+```
+
+Output:
+
+```text
+Instance method
+```
+
+Ikkada object create chesi method ni call chesam. Kabatti program correct ga execute
+
+ avutundi.
+
+**Second Disadvantage: Unnecessary object creation may consume memory.**
+
+Instance method ni static context nunchi call cheyadaniki object create cheyyali. 
+Object create chesinappudu memory use avutundi. Manam unnecessary ga ekkuva objects 
+create chesthe additional memory use avutundi. Kabatti avasaram lenappudu objects
+ create cheyyakudadhu.
+
+Example:
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Hello");
+    }
+
+    public static void main(String[] args)
+    {
+        Main obj1 = new Main();
+        Main obj2 = new Main();
+        Main obj3 = new Main();
+
+        obj1.display();
+        obj2.display();
+        obj3.display();
+    }
+}
+```
+
+Ikkada three objects create chesam. Prathi object kosam memory allocate avutundi.
+ Kaani same object ni reuse chesi kuda method ni multiple times call cheyochu.
+
+```java
+class Main
+{
+    void display()
+    {
+        System.out.println("Hello");
+    }
+
+    public static void main(String[] args)
+    {
+        Main obj = new Main();
+
+        obj.display();
+        obj.display();
+        obj.display();
+    }
+}
+```
+
+Ikkada okate object create chesi, same object dwara method ni three times call chesam.
+
+Important: Instance method ni call chesina prathisari automatic ga new object create
+ avvadu. Manam new object create chesthe matrame new object memory allocate avutundi.
+  Existing object ni reuse cheyochu.
+
+## Final Conclusion
+
+Static methods yokka main disadvantage enti ante, avi instance variables and instance 
+methods ni direct ga access cheyyalevu. Access cheyyalante object create chesi 
+reference use cheyyali.
+
+Instance methods yokka main disadvantage enti ante, static context nunchi call 
+cheyyalante object avasaram. Unnecessary ga objects create chesthe additional memory
+ use avutundi.
+
+Kaani static methods and instance methods rendu useful methods e. Manam ye method use
+ cheyyalo decide chesetappudu, aa operation individual object data meeda depend 
+ avutunda leda ani chudali.
