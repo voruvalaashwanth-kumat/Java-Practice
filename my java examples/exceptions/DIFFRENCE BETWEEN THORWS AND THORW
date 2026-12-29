@@ -1170,7 +1170,7 @@ Because Java compiler strictly checks checked exceptions at compile time. The th
 
 Amma, one important correction: throw exception ni caller ki pass cheyaledhu ani kaadhu.
  throw exception ni throw chesthundhi, adi call stack lo caller varaku propagate avvachu. Kaani checked exception kabatti compiler rule prakaram throws declaration or try-catch compulsory.
-  ❤️
+  
   2. User-Defined Unchecked Exception
 Superclass: RuntimeException
 Program
