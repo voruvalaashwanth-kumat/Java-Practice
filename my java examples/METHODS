@@ -2,7 +2,20 @@
 
 ## 1. What is a Method in Java?
 
-A method in Java is a block of code that is written to perform a particular task whenever it is called. In simple words, a method is used to write a set of statements together to perform a specific operation. Instead of writing the same statements again and again in a program, we can write those statements inside a method and call that method whenever we need it. This makes the program easy to understand, easy to maintain and reusable. For example, suppose we want to print a welcome message five times in a program. Instead of writing the same print statement five times, we can write that statement inside a method called `display()` and call that method five times. Whenever we call the method, the statements inside that method will be executed. A method will not execute automatically just because we have written it inside a class. We must call the method to execute its statements, except for special situations such as constructors. In Java, methods are generally written inside a class, and they can perform different tasks such as printing messages, calculating values, finding the sum of numbers, checking conditions and returning results.
+A method in Java is a block of code that is written to perform a particular task whenever
+ it is called. In simple words, a method is used to write a set of statements together to
+  perform a specific operation. Instead of writing the same statements again and again in
+   a program, we can write those statements inside a method and call that method whenever 
+   we need it. This makes the program easy to understand, easy to maintain and reusable. 
+   For example, suppose we want to print a welcome message five times in a program. 
+   Instead of writing the same print statement five times, we can write that statement 
+   inside a method called `display()` and call that method five times. Whenever we call 
+   the method, the statements inside that method will be executed. A method will not 
+   execute automatically just because we have written it inside a class. We must call the
+    method to execute its statements, except for special situations such as constructors.
+     In Java, methods are generally written inside a class, and they can perform different
+      tasks such as printing messages, calculating values, finding the sum of numbers, 
+      checking conditions and returning results.
 
 **Example Program:**
 
@@ -30,7 +43,115 @@ In this program, we created a method called `display()`. Inside that method, we 
 
 ## 2. Types of Methods in Java
 
-Java methods can be understood in different categories based on how they are provided, how they are called and whether they contain an implementation or not. Based on who provides the method, methods are classified into predefined methods and user-defined methods. Based on how they belong to a class or an object, they are classified into static methods and instance methods. Based on whether they contain a method body, they are classified into abstract methods and concrete methods. These classifications explain different features of methods. They are not all separate categories that exclude one another. For example, a user-defined method can also be static or an instance method. A user-defined method can also be concrete.
+Java methods can be understood in different categories based on how they are provided,
+ how they are called and whether they contain an implementation or not. Based on
+  who provides the method, methods are classified into predefined methods and user-defined 
+  methods. Based on how they belong to a class or an object, they are classified into 
+  static methods and instance methods. Based on whether they contain a method body, 
+  they are classified into abstract methods and concrete methods. 
+  These classifications explain different features of methods. 
+  They are not all separate categories that exclude one another. For example,
+   a user-defined method can also be static or an instance method. A user-defined method
+    can also be concrete.
+    Based on the presence or absence of parameters and return values, 
+    Java methods are classified into four types.
+    1. Method With Arguments and With Return Value
+A method that accepts arguments from the calling method and returns a value after
+ execution is called a method with arguments and with return value.
+
+2. Method With Arguments and Without Return Value
+A method that accepts arguments from the calling method but does not return
+ any value after execution is called a method with arguments and without return value.
+3. Method Without Arguments and With Return Value
+A method that does not accept any arguments from the calling method but returns 
+a value after execution is called a method without arguments and with return value.
+ 4. Method Without Arguments and Without Return Value
+A method that does not accept any arguments from the calling method and does not return 
+any value after execution is called a method without arguments and without return value
+1. Method With Arguments and With Return Value
+class Main {
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int result = add(10, 20);
+        System.out.println("Sum: " + result);
+    }
+}
+
+Output:
+Sum: 30
+
+Explanation:
+- int a, int b are parameters.
+- add(10, 20) passes arguments.
+- return a + b returns the result.
+- int result receives the returned value.
+2. Method With Arguments and Without Return Value
+class Main {
+    static void add(int a, int b) {
+        int sum = a + b;
+        System.out.println("Sum: " + sum);
+    }
+
+    public static void main(String[] args) {
+        add(10, 20);
+    }
+}
+
+Output:
+Sum: 30
+
+Explanation:
+- int a, int b are parameters.
+- add(10, 20) passes arguments.
+- void indicates that the method does not return any value.
+- The method directly prints the result.
+3. Method Without Arguments and With Return Value
+class Main {
+    static int add() {
+        int a = 10;
+        int b = 20;
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int result = add();
+        System.out.println("Sum: " + result);
+    }
+}
+
+Output:
+Sum: 30
+
+Explanation:
+- add() does not receive any arguments.
+- int indicates that the method returns an integer value.
+- return a + b sends the result to the calling method.
+- int result receives the returned value.
+4. Method Without Arguments and Without Return Value
+class Main {
+    static void add() {
+        int a = 10;
+        int b = 20;
+        int sum = a + b;
+        System.out.println("Sum: " + sum);
+    }
+
+    public static void main(String[] args) {
+        add();
+    }
+}
+
+Output:
+Sum: 30
+
+Explanation:
+- add() does not receive any arguments.
+- void indicates that the method does not return any value.
+- The method performs the addition and directly prints the result.
+Quick Revision Table
 
 ## 3. Predefined Methods
 
